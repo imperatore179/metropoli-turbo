@@ -1,12 +1,11 @@
 {
- "versione": "1.2.0",
- "file": "gioco/MetropoliTurbo-1.2.0.html",
- "sha256": "99b1543ad20f1ebf7367831c2b6d5df7460eab0e6c6ba7bd256028ab59bfe501",
- "byte": 607910,
+ "versione": "1.2.1",
+ "file": "gioco/MetropoliTurbo-1.2.1.html",
+ "sha256": "065748d7712a536ae8b8c0bb1c40a4e4e05e342397c91a249c37f8f747ca36d2",
+ "byte": 609261,
  "programma_minimo": "1.1.0",
  "novita": [
-  "Fantasma, l'auto segreta: si sblocca con un codice",
-  "Sezione Codici: riscatta auto, livree e punti",
-  "A fine gara trovi l'invito al nostro Discord"
+  "Corretto l'errore che mostrava NaN e svuotava lo sfondo del menu",
+  "Fantasma, l'auto segreta, e la sezione Codici"
  ]
 }
