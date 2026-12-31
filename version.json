@@ -1,13 +1,13 @@
 {
- "versione": "1.4.0",
- "file": "gioco/MetropoliTurbo-1.4.0.html",
- "sha256": "10b3114596e67fb3736b95e3832248cd37bd57e3255ee8b5567c57eddb0421e9",
- "byte": 930718,
+ "versione": "1.4.1",
+ "file": "gioco/MetropoliTurbo-1.4.1.html",
+ "sha256": "00337eb1b2195f1cef1c1a4380fbadfe07c7e1966aa6679b7e2142c3f32ddd4b",
+ "byte": 936188,
  "programma_minimo": "1.1.0",
  "telefono": true,
  "app_minima": "1.0.0",
  "novita": [
-  "Classifica Discord aperta anche per Costa dei Salti, Canyon dei Bivi e Metropoli Alta",
-  "I record già fatti lì si mandano dalla pagina Classifica del menu"
+  "Ora possono aiutare anche moderatori e amministratori",
+  "L'avviso sull'admin è aggiornato: leggilo una volta"
  ]
 }
