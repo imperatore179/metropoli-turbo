@@ -1,16 +1,17 @@
 # Metropoli Turbo
 
-Gioco di corse in 3D per Windows e Mac, in italiano: storia, campionato, gara singola, due giocatori sullo stesso computer, gara pazza e giro libero.
+Gioco di corse in 3D per Windows, Mac e Android, in italiano: storia, campionato, gara singola, due giocatori sullo stesso computer, gara pazza e giro libero.
 
-## Scegli il tuo computer
+## Scegli il tuo dispositivo
 
-| Il tuo computer | Scarica |
+| Il tuo dispositivo | Scarica |
 | --- | --- |
 | **Mac** con chip Apple (M1 o più nuovo) | [⬇ Gioco per Mac Apple](https://github.com/imperatore179/metropoli-turbo/raw/main/download/MetropoliTurbo-Mac-Apple.tar.xz) |
 | **Mac** con processore Intel | [⬇ Gioco per Mac Intel](https://github.com/imperatore179/metropoli-turbo/raw/main/download/MetropoliTurbo-Mac-Intel.tar.xz) |
 | **Windows** | [⬇ Gioco per Windows](https://github.com/imperatore179/metropoli-turbo/raw/main/download/MetropoliTurbo-Gioco.zip) |
+| **Android** (telefono o tablet) | [⬇ App per Android](https://github.com/imperatore179/metropoli-turbo/raw/main/download/MetropoliTurbo.apk) |
 
-Il file per Windows (`.exe`) non si apre sul Mac, e quelli per Mac non si aprono su Windows.
+Il file per Windows (`.exe`) non si apre sul Mac, e quelli per Mac non si aprono su Windows. L'app Android non funziona su iPhone e iPad.
 
 ## Come si apre su Windows
 
@@ -29,6 +30,16 @@ Per sapere quale hai: menu Apple in alto a sinistra, poi **Informazioni su quest
 3. Se lo hai scaricato da questa pagina e vuoi aprirlo, entro un'ora vai in **Impostazioni di Sistema**, poi **Privacy e sicurezza**, scendi fino a **Sicurezza** e premi **Apri comunque**. Il Mac chiede la tua password. Dalla volta dopo basta il doppio clic.
 
 La versione per Mac è appena uscita: se qualcosa non va, scrivilo su Discord.
+
+## Come si installa su Android
+
+Serve Android 8 o più nuovo. L'app pesa meno di 1 MB.
+
+1. Apri questa pagina dal telefono, scarica `MetropoliTurbo.apk` e aprilo.
+2. Android può chiedere di permettere al browser di installare app, perché questa non viene dal Play Store. Se l'hai scaricata da questa pagina e vuoi installarla, permettilo; dopo puoi togliere di nuovo il permesso.
+3. Il microfono serve solo per parlare nelle gare online: l'app lo chiede quando lo accendi, e puoi dire di no.
+
+Se va a scatti, scegli **Impostazioni**, poi **Modalità**, poi **Velocissima**. La versione per Android è appena uscita: se qualcosa non va, scrivilo su Discord.
 
 ## Aggiornamenti
 
