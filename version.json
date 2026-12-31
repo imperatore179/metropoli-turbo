@@ -1,15 +1,14 @@
 {
- "versione": "1.3.7",
- "file": "gioco/MetropoliTurbo-1.3.7.html",
- "sha256": "a5bf28bfb2ceb17d9269bc64330b7bab6d959c92b48bc73565019a32cfa06955",
- "byte": 911288,
+ "versione": "1.3.8",
+ "file": "gioco/MetropoliTurbo-1.3.8.html",
+ "sha256": "ebc819072216ea56c090ec9ca9fdc384c6de335b046000dd8c30a31d372a7470",
+ "byte": 928993,
  "programma_minimo": "1.1.0",
  "telefono": true,
  "app_minima": "1.0.0",
  "novita": [
-  "Account facoltativo: ritrovi livello, monete e auto su ogni dispositivo",
-  "Grafica più bella, con ciliegi in fiore e autunno a Passo del Lago",
-  "Eventi dell'admin: regali e scherzi in gara, solo se dici sì",
-  "Sistemati la telecamera nei palazzi e il volante al contrario"
+  "Tre circuiti nuovi: Costa dei Salti, Canyon dei Bivi, Metropoli Alta",
+  "Bivi: scegli la strada, i rivali fanno lo stesso. E tanti salti",
+  "Per giocare online aggiornate tutti: vecchie e nuove versioni non si vedono"
  ]
 }
