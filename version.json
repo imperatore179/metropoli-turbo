@@ -1,14 +1,13 @@
 {
- "versione": "1.3.0",
- "file": "gioco/MetropoliTurbo-1.3.0.html",
- "sha256": "31463b7a62c8866b635da439fcdb9fbce1cc99d6c3a2f42afdb93bfdd51871b2",
- "byte": 655185,
+ "versione": "1.3.1",
+ "file": "gioco/MetropoliTurbo-1.3.1.html",
+ "sha256": "1fe3e9ae4b4e666a7e6892c1a896541c18e755d89c7dbeb97cb708dc61c06e14",
+ "byte": 666968,
  "programma_minimo": "1.1.0",
  "telefono": true,
  "app_minima": "1.0.0",
  "novita": [
-  "Shop con 8 auto, 6 livree e monete che si vincono giocando",
-  "Modalità leggera per telefoni e computer vecchi, anche in SD",
-  "Classifica dei tempi su Discord, con due auto da vincere"
+  "Conteggio dei Paesi in cui si gioca: solo se dici sì, senza dati personali",
+  "Piccole sistemazioni"
  ]
 }
