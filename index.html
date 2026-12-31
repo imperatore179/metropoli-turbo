@@ -20,8 +20,8 @@ iframe{position:fixed;left:0;top:0;border:0;transform-origin:0 0;background:#0b0
 <script>
 /* Sul telefono il gioco sta in un riquadro sempre orizzontale: se lo schermo è in verticale (anche con la rotazione bloccata) il riquadro viene girato di 90 gradi.
    Sul computer si apre direttamente il gioco. */
-if(!matchMedia('(pointer:coarse)').matches)location.replace('gioco.html?v=3'+location.hash);
-else{const f=document.createElement('iframe');f.allow='microphone; autoplay; fullscreen; gamepad; screen-wake-lock; clipboard-write';f.title='Metropoli Turbo';f.src='gioco.html?v=3';document.body.append(f);
+if(!matchMedia('(pointer:coarse)').matches)location.replace('gioco.html?v=4'+location.hash);
+else{const f=document.createElement('iframe');f.allow='microphone; autoplay; fullscreen; gamepad; screen-wake-lock; clipboard-write';f.title='Metropoli Turbo';f.src='gioco.html?v=4';document.body.append(f);
   const adatta=()=>{const c=getComputedStyle(document.getElementById('s')),n=k=>parseFloat(c[k])||0,t=n('paddingTop'),b=n('paddingBottom'),l=n('paddingLeft'),r=n('paddingRight'),W=innerWidth,H=innerHeight,s=f.style;
     const v=H>W,w=v?H-t-b:W-l-r,h=v?W:H,z=Math.min(1,w/844); /* sotto gli 844 punti il gioco resta largo 844 e si rimpicciolisce: i menu restano quelli orizzontali */
     s.width=w/z+'px';s.height=h/z+'px';s.transform=(v?`translate(${W}px,${t}px) rotate(90deg)`:`translate(${l}px,0)`)+` scale(${z})`;
