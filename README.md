@@ -2,7 +2,17 @@
 
 Gioco di corse in 3D per Windows e Mac, in italiano: storia, campionato, gara singola, due giocatori sullo stesso computer, gara pazza e giro libero.
 
-## [⬇ Scarica il gioco per Windows](https://github.com/imperatore179/metropoli-turbo/raw/main/download/MetropoliTurbo-Gioco.zip)
+## Scegli il tuo computer
+
+| Il tuo computer | Scarica |
+| --- | --- |
+| **Mac** con chip Apple (M1 o più nuovo) | [⬇ Gioco per Mac Apple](https://github.com/imperatore179/metropoli-turbo/raw/main/download/MetropoliTurbo-Mac-Apple.tar.xz) |
+| **Mac** con processore Intel | [⬇ Gioco per Mac Intel](https://github.com/imperatore179/metropoli-turbo/raw/main/download/MetropoliTurbo-Mac-Intel.tar.xz) |
+| **Windows** | [⬇ Gioco per Windows](https://github.com/imperatore179/metropoli-turbo/raw/main/download/MetropoliTurbo-Gioco.zip) |
+
+Il file per Windows (`.exe`) non si apre sul Mac, e quelli per Mac non si aprono su Windows.
+
+## Come si apre su Windows
 
 Sono circa 100 MB.
 
@@ -10,10 +20,7 @@ Sono circa 100 MB.
 2. Fai doppio clic su `MetropoliTurbo.exe`.
 3. Se compare "Windows ha protetto il PC", è perché il gioco non ha una firma a pagamento. Se lo hai scaricato da questa pagina, premi **Ulteriori informazioni** e poi **Esegui comunque**.
 
-## Scarica il gioco per Mac
-
-- [⬇ **Mac con chip Apple** (M1, M2, M3, M4 o più nuovo)](https://github.com/imperatore179/metropoli-turbo/raw/main/download/MetropoliTurbo-Mac-Apple.tar.xz), circa 80 MB
-- [⬇ **Mac con processore Intel**](https://github.com/imperatore179/metropoli-turbo/raw/main/download/MetropoliTurbo-Mac-Intel.tar.xz), circa 90 MB
+## Come si apre su Mac
 
 Per sapere quale hai: menu Apple in alto a sinistra, poi **Informazioni su questo Mac**. Serve macOS 13 o più nuovo.
 
