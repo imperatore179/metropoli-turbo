@@ -1,14 +1,13 @@
 {
- "versione": "1.3.8",
- "file": "gioco/MetropoliTurbo-1.3.8.html",
- "sha256": "ebc819072216ea56c090ec9ca9fdc384c6de335b046000dd8c30a31d372a7470",
- "byte": 928993,
+ "versione": "1.3.9",
+ "file": "gioco/MetropoliTurbo-1.3.9.html",
+ "sha256": "94659225823381a4abb216e1ecc40aa459f3cbe2e5e37fad5aad8b81178de5e3",
+ "byte": 930718,
  "programma_minimo": "1.1.0",
  "telefono": true,
  "app_minima": "1.0.0",
  "novita": [
-  "Tre circuiti nuovi: Costa dei Salti, Canyon dei Bivi, Metropoli Alta",
-  "Bivi: scegli la strada, i rivali fanno lo stesso. E tanti salti",
-  "Per giocare online aggiornate tutti: vecchie e nuove versioni non si vedono"
+  "L'admin può mandare regali e scherzi a tutti, e bannare chi si comporta male",
+  "Al primo avvio ti spieghiamo cosa vede l'admin"
  ]
 }
