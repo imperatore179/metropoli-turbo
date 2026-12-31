@@ -2024,7 +2024,7 @@ function update(dt){if(!(dt>0))return;T+=dt;simT=dt;shake=Math.max(0,shake-dt*24
   for(const s of sparks){s.t-=dt;for(let i=0;i<3;i++)s.p[i]+=s.v[i]*dt;s.v[1]-=9.8*(s.g||1)*dt;if(s.p[1]<s.y+.03){s.p[1]=s.y+.03;s.v[1]*=-.4}}sparks=sparks.filter(s=>s.t>0);
   if(mode==='menu'||mode==='results')return;
   if(mode==='intro'){introT+=dt;if(introT>5.4)grid();return}
-  if(mode==='grid'){if(net()&&NET?.hold)return;go+=dt;const n=clamp(Math.floor(go/.8),0,5);if(n!==lights){lights=n;if(n)beep(440,.12,'square',.08);dots(n)}if(go>go0){mode='race';dots(-1);beep(880,.5,'square',.1);if(DU){for(const c of C)if(!c.i)c.v=3}else{const q=1+(key.up?.5:0);me.v=q*2}}return}
+  if(mode==='grid'){if(net()&&NET?.hold)return;if(net()&&NET?.v0)go=(performance.now()-NET.v0)/1000;else go+=dt;const n=clamp(Math.floor(go/.8),0,5);if(n!==lights){lights=n;if(n)beep(440,.12,'square',.08);dots(n)}if(go>go0){mode='race';dots(-1);beep(880,.5,'square',.1);if(DU){for(const c of C)if(!c.i)c.v=3}else{const q=1+(key.up?.5:0);me.v=q*2}}return}
   rt+=dt;if(fr()){roam(dt);return}if(net())nTempo(dt);if(DU){duoStep(dt);return}pads();draft=0;if(mode==='race')for(const o of C){const g=o.d-me.d;if(o!==me&&g>4&&g<38&&Math.abs(o.x-me.x)<1.7&&me.v>35)draft=Math.max(draft,1-g/42)}if(draft>0)me.tb=Math.min(1,me.tb+dt*.05*draft);me.hit-=dt;
   const before=mode==='race'?order().indexOf(me):0;
   for(const c of C){if(c===me&&mode==='race')player(c,dt);else if(c.net)nPasso(c,dt);else ai(c,dt);funStep(c,dt)}if(net())nUrti();else collide();funUpdate(dt);for(const c of C)if(!c.net)laps(c);if(net())nManda();rules(dt);
@@ -2263,15 +2263,17 @@ async function nVoce(){const N=NET;if(!N?.c||!(N.capo?N.tip===0:N.g.get(N.ca)?.p
 /* chi ha creato la stanza fa partire la gara quando tutti hanno caricato il circuito */
 function nParti(){const N=NET;if(!N?.capo||!N.c||busy||net())return;const l=[N.io,...[...N.g].filter(([,g])=>g.ok).map(([k])=>k)].slice(0,6);if(l.length<2)return;saveOpt();
   const d={n:N.n+1,m:opt.map,k:opt.look,g:opt.laps,l};N.c.manda('g',d);nGara(d)}
-async function nGara(d){const N=NET;N.n=d.n;N.l=d.l;N.pr=new Set;N.hold=true;N.end=0;N.t0=0;N.st='';while(busy)await new Promise(r=>setTimeout(r,60));if(NET!==N||N.n!==d.n)return;audio();unlend();duoOff();photoOff();show('paused',false);
+async function nGara(d){const N=NET;N.n=d.n;N.l=d.l;N.pr=new Set;N.hold=true;N.end=0;N.t0=0;N.v0=0;N.st='';while(busy)await new Promise(r=>setTimeout(r,60));if(NET!==N||N.n!==d.n)return;audio();unlend();duoOff();photoOff();show('paused',false);
   d.l.forEach((id,k)=>{const g=N.g.get(id);if(g)setCar('n'+k,genCar(g.f*7919+g.l*613+4,g.f,g.l))});myCar();
   R={k:'net',map:d.m,laps:d.g,dif:1,look:d.k,ev:null};FREE=false;for(const i of SCR)show(i,false);document.body.classList.remove('free');await world(R.map,R.look);if(NET!==N||N.n!==d.n)return;setup();size();first=true;
   putT('sub2','La gara continua anche mentre sei qui.'+(!phone&&N.c&&(N.capo?N.tip===0:N.g.get(N.ca)?.pr)?' Con il tasto V accendi e spegni il microfono.':''));show('retry',false);grid();nView();dots(-1);say('Aspetto gli altri…',60000);
+  /* i primi fotogrammi di un circuito sono lenti: si disegnano prima di dire che si è pronti (in una finestra nascosta non arrivano, quindi c'è un limite) */
+  await Promise.race([(async()=>{for(let i=0;i<4;i++){await new Promise(requestAnimationFrame);if(fb.ldr){gl.bindFramebuffer(gl.FRAMEBUFFER,fb.ldr.f);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px4)}}})(),new Promise(k=>setTimeout(k,4000))]);if(NET!==N||N.n!==d.n)return;
   if(N.capo){N.pr.add(N.io);N.via=setTimeout(()=>{if(NET===N&&N.n===d.n)nTutti(true)},40000);nTutti()}else N.c.manda('p',{n:d.n})}
 function nTutti(ora){const N=NET;if(!N.capo||!net()||!N.hold||!N.pr.has(N.io))return;const l=N.l.filter(q=>q===N.io||N.g.has(q)&&N.pr.has(q));if(!ora&&N.l.some(q=>N.g.has(q)&&!N.pr.has(q)))return;clearTimeout(N.via);
   if(l.length<2){N.st='Gli altri non sono riusciti a entrare in gara.';nStanza();return}N.c.manda('v',{n:N.n,l});nVia(l)}
 function nVia(l){const N=NET;if(!net()||!N.hold||busy)return;if(!l.includes(N.io)){N.st='La gara è partita senza di te: il circuito non era pronto in tempo.';nStanza();return}
-  C=C.filter(c=>c===me||l.includes(c.net));N.hold=false;$('msg').className='';mode='grid';go=0;lights=0;go0=4.6;dots(0);hud()}
+  C=C.filter(c=>c===me||l.includes(c.net));N.hold=false;$('msg').className='';mode='grid';go=0;lights=0;go0=4.6;/* semaforo e tempo di gara seguono l'orologio vero, contato dal via del server: un computer lento parte insieme agli altri */N.v0=performance.now()-(N.capo?0:Math.min(400,(N.q||0)/2));dots(0);hud()}
 /* griglia: due auto per fila, ognuno vede la propria come TU */
 function nSetup(){C=NET.l.map((id,k)=>{const io=id===NET.io,c=car(io?0:k+1,-6-(k>>1)*9,k%2?2.6:-2.6),g=NET.g.get(id);if(!io)Object.assign(c,{net:id,img:'n'+k,fam:g?.f||0,n:'PILOTA '+(k+1)});return c}).filter(c=>!c.net||NET.g.has(c.net));
   me=C.find(c=>!c.i);sparks=[];rt=0;shake=0;acc=0;finT=0;results=null;camX=me.x;lastLap=0;draft=0;evT=0;evOk=false;evPos=C.length;funSetup()}
@@ -2284,7 +2286,7 @@ function nPasso(c,dt){const q=c.q;c.pd=c.d;if(!q)return;const e=(performance.now
   c.x=lerp(c.x,q.x+(e<.6?q.v*Math.sin(q.psi)*Math.min(a,.2):0),k);c.psi=lerp(c.psi,q.psi,k);c.st=lerp(c.st,q.st,k);c.slip=q.s;c.brake=!!(q.f&1);c.boost=!!(q.f&2);c.glow=lerp(c.glow,c.brake&&c.v>20?1:0,k);c.spin=(c.spin+c.v*dt/.42)%6.28318}
 /* gli urti spostano solo la propria auto: quella dell'altro la sposta il suo gioco */
 function nUrti(){const s=C.filter(c=>c.net).map(c=>[c,c.d,c.x,c.v,c.psi]);collide();for(const[c,d,x,v,p]of s){c.d=d;c.x=x;c.v=v;c.psi=p}}
-function nTempo(dt){const N=NET;if(!N)return;if(!N.t0)N.t0=performance.now()-rt*1000;rt=Math.max(rt,(performance.now()-N.t0)/1000);if(mode==='race'&&C.some(c=>c.net&&c.fin)&&(N.end+=dt)>45)arrive()}
+function nTempo(dt){const N=NET;if(!N)return;if(!N.t0)N.t0=N.v0+go0*1000;rt=Math.max(rt,(performance.now()-N.t0)/1000);if(mode==='race'&&C.some(c=>c.net&&c.fin)&&(N.end+=dt)>45)arrive()}
 const nFine=()=>!NET||C.every(c=>c===me||c.fin)||finT>45;
 function nRis(){const o=order();results=o.map(c=>({i:c.i,n:c.n,t:c.fin||0,g:c.d,best:c.best,pt:0}));const p=o.indexOf(me)+1,f0=results[0];gained=null;show('paused',false);screen('result');if($('cls'))show('cls',false);invito();putT('rt',!me.fin?'Tempo scaduto':p===1?'Vittoria!':`${p}° posto`);putT('rs',`${W.M.n}, gara online. Il tuo giro migliore: ${fmt(me.best)}`);show('xp',false);show('ch',false);
   $('tb').innerHTML=results.map((r,i)=>`<tr class="${r.i?'':'me'}"><td>${i+1}</td><td>${r.n}</td><td>${i?(r.t&&f0.t?'+'+(r.t-f0.t).toFixed(3):'in pista'):r.t?fmt(r.t):'–'}</td><td>${fmt(r.best)}</td></tr>`).join('');putT('next',!NET||NET.chiusa?'Torna a Online':'Torna alla stanza');$('next').focus({preventScroll:true})}
@@ -2347,7 +2349,7 @@ const pbo=[],px4=new Uint8Array(4);function waitGPU(){if(pbo.length<2){const b=g
   gl.bindFramebuffer(gl.FRAMEBUFFER,fb.ldr.f);const b=pbo.shift();pbo.push(b);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,b);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,0);if(pbo.length>1){gl.bindBuffer(gl.PIXEL_PACK_BUFFER,pbo[0]);gl.getBufferSubData(gl.PIXEL_PACK_BUFFER,0,px4)}gl.bindBuffer(gl.PIXEL_PACK_BUFFER,null)}
 /* limita i fotogrammi quando il motore è libero dallo schermo; con Illimitati solo i menu sono frenati */
 function frame(t){const lim=opt.fps===1?60:libero()?0:120;if(lim){if(t<due-(EXE?.1:2)){nextF();return}due=Math.max(due+1000/lim,t-4)}
-  const dt=(t-last)/1000;last=t;if(mode!=='pause'&&!busy){perf(dt);let q=clamp(dt,0,.05);if(calm&&(mode==='menu'||mode==='results'))q=0;while(q>1e-5){const h=Math.min(q,1/60);update(h);sana();q-=h}draw();if(!lim||EXE)waitGPU()}engine();nextF()}
+  const dt=(t-last)/1000;last=t;if(mode!=='pause'&&!busy){perf(dt);let q=clamp(dt,0,net()&&NET?.v0?.5:.05);if(calm&&(mode==='menu'||mode==='results'))q=0;while(q>1e-5){const h=Math.min(q,1/60);update(h);sana();q-=h}draw();if(!lim||EXE)waitGPU()}engine();nextF()}
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();location.reload()});
 (async()=>{
   if(!gl||!okHDR){fail('Questo gioco richiede WebGL 2 con colori HDR: aggiorna il browser o i driver della scheda video.');return}
