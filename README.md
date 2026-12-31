@@ -1,6 +1,6 @@
 # Metropoli Turbo
 
-Gioco di corse in 3D per Windows, Mac e Android, in italiano: storia, campionato, gara singola, due giocatori sullo stesso computer, gara pazza e giro libero.
+Gioco di corse in 3D per Windows, Mac, Android e iPhone, in italiano: storia, campionato, gara singola, due giocatori sullo stesso computer, gara pazza e giro libero.
 
 ## Scegli il tuo dispositivo
 
@@ -10,8 +10,9 @@ Gioco di corse in 3D per Windows, Mac e Android, in italiano: storia, campionato
 | **Mac** con processore Intel | [⬇ Gioco per Mac Intel](https://github.com/imperatore179/metropoli-turbo/raw/main/download/MetropoliTurbo-Mac-Intel.tar.xz) |
 | **Windows** | [⬇ Gioco per Windows](https://github.com/imperatore179/metropoli-turbo/raw/main/download/MetropoliTurbo-Gioco.zip) |
 | **Android** (telefono o tablet) | [⬇ App per Android](https://github.com/imperatore179/metropoli-turbo/raw/main/download/MetropoliTurbo.apk) |
+| **iPhone** o **iPad** | [▶ Apri la pagina per iPhone](https://imperatore179.github.io/metropoli-turbo/iphone/) |
 
-Il file per Windows (`.exe`) non si apre sul Mac, e quelli per Mac non si aprono su Windows. L'app Android non funziona su iPhone e iPad.
+Il file per Windows (`.exe`) non si apre sul Mac, e quelli per Mac non si aprono su Windows. L'app Android non funziona su iPhone e iPad: lì usa la pagina per iPhone.
 
 ## Come si apre su Windows
 
@@ -40,6 +41,16 @@ Serve Android 8 o più nuovo. L'app pesa meno di 1 MB.
 3. Il microfono serve solo per parlare nelle gare online: l'app lo chiede quando lo accendi, e puoi dire di no.
 
 Se va a scatti, scegli **Impostazioni**, poi **Modalità**, poi **Velocissima**. La versione per Android è appena uscita: se qualcosa non va, scrivilo su Discord.
+
+## Come si installa su iPhone e iPad
+
+Non passa dall'App Store: si aggiunge da Safari.
+
+1. Apri [la pagina per iPhone](https://imperatore179.github.io/metropoli-turbo/iphone/) con **Safari**.
+2. Tocca **Condividi** (se non lo vedi, prima i tre puntini vicino all'indirizzo), poi **Aggiungi alla schermata Home**. Se c'è **Apri come app web**, lascialo acceso.
+3. Tocca **Aggiungi** e apri il gioco dalla nuova icona. La prima volta serve internet.
+
+Se va a scatti, scegli **Impostazioni**, poi **Modalità**, poi **Velocissima**. La versione per iPhone è appena uscita: se qualcosa non va, scrivilo su Discord.
 
 ## Aggiornamenti
 
