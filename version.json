@@ -1,13 +1,14 @@
 {
- "versione": "1.4.2",
- "file": "gioco/MetropoliTurbo-1.4.2.html",
- "sha256": "3f042ae832a6af08bed8eed4af6afa24edcf9ebfbf7a22067520a148e85a0dda",
- "byte": 938223,
+ "versione": "1.5.0",
+ "file": "gioco/MetropoliTurbo-1.5.0.html",
+ "sha256": "cd3580114e629713d64eb244f16c108b566a5d8795dfc33b2b27236c747e4e44",
+ "byte": 946152,
  "programma_minimo": "1.1.0",
  "telefono": true,
  "app_minima": "1.0.0",
  "novita": [
-  "Chi ha fatto il gioco può guardare le gare dal vivo",
-  "L'avviso sull'admin è aggiornato: leggilo una volta"
+  "Fuochi d'artificio nel cielo di tutte le piste, fino al 6 gennaio",
+  "Conto alla rovescia nel menu e festa a mezzanotte, anche mentre guidi",
+  "Regalo nel menu: 2.027 monete e la livrea Capodanno"
  ]
 }
