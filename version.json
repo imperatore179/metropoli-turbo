@@ -1,13 +1,13 @@
 {
- "versione": "1.4.1",
- "file": "gioco/MetropoliTurbo-1.4.1.html",
- "sha256": "00337eb1b2195f1cef1c1a4380fbadfe07c7e1966aa6679b7e2142c3f32ddd4b",
- "byte": 936188,
+ "versione": "1.4.2",
+ "file": "gioco/MetropoliTurbo-1.4.2.html",
+ "sha256": "3f042ae832a6af08bed8eed4af6afa24edcf9ebfbf7a22067520a148e85a0dda",
+ "byte": 938223,
  "programma_minimo": "1.1.0",
  "telefono": true,
  "app_minima": "1.0.0",
  "novita": [
-  "Ora possono aiutare anche moderatori e amministratori",
+  "Chi ha fatto il gioco può guardare le gare dal vivo",
   "L'avviso sull'admin è aggiornato: leggilo una volta"
  ]
 }
