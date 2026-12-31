@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Metropoli Turbo per iPhone</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Metropoli Turbo">
+<meta name="theme-color" content="#0b0c11">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icona-180.png">
+<link rel="icon" href="icona-192.png">
+<style>
+html,body{margin:0;height:100%;background:#0b0c11;color:#f3f1ec;font:17px/1.45 -apple-system,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body.gioca{overflow:hidden;overscroll-behavior:none;touch-action:none;position:fixed;inset:0}
+[hidden]{display:none!important}
+iframe{position:fixed;left:0;top:0;border:0;transform-origin:0 0;background:#0b0c11}
+#s{position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#v{position:fixed;visibility:hidden;left:0;top:0;width:100vw;height:100vh}
+main{box-sizing:border-box;min-height:100%;max-width:430px;margin:auto;padding:calc(env(safe-area-inset-top) + 28px) 22px calc(env(safe-area-inset-bottom) + 28px);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.testa{display:flex;align-items:center;gap:14px}.testa img{width:68px;height:68px;border-radius:15px}
+h1{font-size:25px;line-height:1.15;margin:0}h2{font-size:21px;margin:0}p{margin:0;color:#c3c1bd}
+ol{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:14px}ol li{counter-increment:n;display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start}
+ol li:before{content:counter(n);width:30px;height:30px;border-radius:50%;background:#ffc21f;color:#15130c;font-weight:700;display:grid;place-items:center;font-size:16px}
+li svg{width:20px;height:20px;vertical-align:-4px;fill:none;stroke:#ffc21f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+b{color:#fff}ul{margin:0;padding-left:20px;color:#c3c1bd;display:grid;gap:6px}
+button,.b{font-family:inherit;font-size:17px;font-weight:600;line-height:1.2;min-height:50px;border-radius:12px;border:0;padding:12px 18px;background:#ffc21f;color:#15130c;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;display:grid;place-items:center}
+button.due{background:#23252e;color:#f3f1ec}
+progress{width:100%;height:8px;-webkit-appearance:none;appearance:none;border:0;border-radius:4px;overflow:hidden;background:#23252e}progress::-webkit-progress-bar{background:#23252e}progress::-webkit-progress-value{background:#ffc21f}
+#foto{position:fixed;inset:0;z-index:9;background:#0b0c11f2;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center}#foto img{max-width:88vw;max-height:55vh;border-radius:8px;-webkit-touch-callout:default}#foto button{max-width:300px}
+</style>
+</head>
+<body>
+<div id="s"></div><div id="v"></div>
+<main id="m">
+  <div class="testa"><img src="icona-180.png" alt=""><h1 id="t">Metropoli Turbo</h1></div>
+  <section id="ins" hidden style="display:grid;gap:18px">
+    <p>Mettilo nella schermata Home: si apre a schermo intero, come un'app.</p>
+    <ol>
+      <li><span>In <b>Safari</b> tocca <b>Condividi</b> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 6.5 12 3l4 3.5M7 10H5v11h14V10h-2"/></svg>. Se non lo vedi, tocca prima i <b>tre puntini</b> vicino all'indirizzo.</span></li>
+      <li><span>Scorri e tocca <b>Aggiungi alla schermata Home</b>. Se c'è l'interruttore <b>Apri come app web</b>, lascialo acceso.</span></li>
+      <li><span>Tocca <b>Aggiungi</b>, poi apri il gioco dalla nuova icona.</span></li>
+    </ol>
+    <p>I progressi fatti qui nel browser non passano nell'app, quindi conviene aggiungerla prima di cominciare.</p>
+    <button class="due" id="br">Gioca nel browser</button>
+  </section>
+  <section id="pc" hidden style="display:grid;gap:18px">
+    <p>Questa versione è per iPhone e iPad. Per Windows, Mac e Android c'è il gioco da scaricare.</p>
+    <a class="b" href="https://github.com/imperatore179/metropoli-turbo">Vai ai download</a>
+    <button class="due" id="br2">Gioca qui nel browser</button>
+  </section>
+  <section id="car" hidden style="display:grid;gap:12px"><p id="ct" role="status">Apro il gioco…</p><progress id="cp" max="100"></progress></section>
+  <section id="agg" hidden style="display:grid;gap:16px"><h2 id="at"></h2><ul id="an"></ul><button id="si">Aggiorna</button><button class="due" id="no">Non adesso</button></section>
+  <section id="err" hidden style="display:grid;gap:16px"><p id="et" role="alert"></p><button id="ri">Riprova</button></section>
+</main>
+<div id="foto" hidden><img alt="La tua foto"><p id="fp"></p><button id="fs">Condividi o salva</button><button class="due" id="fx">Chiudi</button></div>
+<script>
+const CASA='https://raw.githubusercontent.com/imperatore179/metropoli-turbo/main/';
+const $=i=>document.getElementById(i),vedi=n=>{for(const k of['ins','pc','car','agg','err'])$(k).hidden=k!==n};
+const app=navigator.standalone===true||matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches,tocco=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>1;
+const piu=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++)if(x[i]!==y[i])return x[i]>y[i];return false};
+const cassa=()=>caches.open('gioco');
+const mia=async()=>{try{const c=await cassa(),i=await c.match('info.json');return i&&await c.match('gioco.html')?await i.json():null}catch{return null}};
+const ultima=async()=>{const r=await fetch(CASA+'version.json',{cache:'no-store',signal:AbortSignal.timeout(7000)});if(!r.ok)throw Error('version '+r.status);
+  const v=await r.json();if(!/^\d+\.\d+\.\d+$/.test(v.versione)||!/^gioco\/[\w.-]+\.html$/.test(v.file)||!v.telefono)throw Error('versione non adatta');return v};
+let testo=null; /* il gioco in memoria, se il telefono non permette di salvarlo (navigazione privata) */
+const scarica=async v=>{vedi('car');$('ct').textContent='Scarico la versione '+v.versione+'…';$('cp').value=0;
+  const stop=new AbortController;let fermo=setTimeout(()=>stop.abort(),20000);
+  const r=await fetch(CASA+v.file,{signal:stop.signal});if(!r.ok)throw Error('gioco '+r.status);
+  const l=r.body.getReader(),pz=[];let n=0;for(;;){const{done,value}=await l.read();clearTimeout(fermo);if(done)break;fermo=setTimeout(()=>stop.abort(),20000);pz.push(value);n+=value.length;$('cp').value=Math.min(100,n/v.byte*100)}
+  const b=await new Blob(pz).arrayBuffer(),h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  if(h!==v.sha256)throw Error('file rovinato');
+  const g=new TextDecoder().decode(b).replace('<head>',()=>'<head><script>'+PONTE+'<\/script>');testo=g;
+  try{const c=await cassa();await c.put('gioco.html',new Response(g,{headers:{'content-type':'text/html; charset=utf-8'}}));await c.put('info.json',new Response(JSON.stringify({versione:v.versione})));testo=null}catch(e){console.warn('non salvato',e.message)}
+  navigator.storage?.persist?.().catch(()=>{})};
+/* le foto: il menu Condividi di iPhone ha "Salva immagine"; serve un tocco, quindi c'è un pulsante */
+window.foto=(n,b)=>{const f=new File([b],n,{type:b.type||'image/png'}),d=$('foto'),i=d.querySelector('img'),u=URL.createObjectURL(b),p=!!navigator.canShare?.({files:[f]});i.src=u;$('fs').hidden=!p;$('fp').textContent=p?'Per tenerla, tocca Condividi o salva e poi Salva immagine.':'Per tenerla, tieni premuta la foto e scegli Salva.';d.hidden=false;
+  $('fs').onclick=()=>navigator.share({files:[f]}).catch(()=>{});$('fx').onclick=()=>{d.hidden=true;URL.revokeObjectURL(u)}};
+let f=null;
+const adatta=()=>{if(!f)return;const c=getComputedStyle($('s')),n=k=>parseFloat(c[k])||0,t=n('paddingTop'),b=n('paddingBottom'),l=n('paddingLeft'),r=n('paddingRight'),W=innerWidth,H=app?Math.max(innerHeight,$('v').offsetHeight):innerHeight,s=f.style;
+  /* telefono in verticale, anche con la rotazione bloccata: il gioco si gira da solo. Sotto gli 844 punti resta largo 844 e si rimpicciolisce. */
+  const v=tocco&&H>W,w=v?H-t-b:W-l-r,h=v?W:H,z=tocco?Math.min(1,w/844):1;
+  s.width=w/z+'px';s.height=h/z+'px';s.transform=(v?`translate(${W}px,${t}px) rotate(90deg)`:`translate(${l}px,0)`)+` scale(${z})`;scrollTo(0,0)};
+let luce=null;const sveglio=async()=>{if(!f||document.hidden||luce)return;try{luce=await navigator.wakeLock.request('screen');luce.onrelease=()=>luce=null}catch{}};
+const gioca=async()=>{let src='gioco.html';
+  if(!testo)try{await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise((s,n)=>{navigator.serviceWorker.addEventListener('controllerchange',s,{once:true});setTimeout(n,5000)})}
+    catch{testo=await(await(await cassa()).match('gioco.html')).text()}
+  if(testo)src=URL.createObjectURL(new Blob([testo],{type:'text/html'}));
+  $('m').hidden=true;document.body.className='gioca';f=document.createElement('iframe');f.allow='microphone; autoplay; fullscreen; gamepad; screen-wake-lock; clipboard-write; web-share';f.title='Metropoli Turbo';f.src=src;document.body.prepend(f);f.onload=()=>f.contentWindow.focus();
+  adatta();addEventListener('resize',adatta);addEventListener('orientationchange',()=>{setTimeout(adatta,100);setTimeout(adatta,500)});addEventListener('pageshow',adatta);
+  for(const n of['gesturestart','dblclick'])document.addEventListener(n,e=>e.preventDefault(),{passive:false});
+  sveglio();document.addEventListener('visibilitychange',()=>{sveglio();setTimeout(adatta,300)})};
+const avvia=async()=>{vedi('car');$('ct').textContent='Apro il gioco…';$('cp').removeAttribute('value');
+  const io=await mia();let v=null;try{v=await ultima()}catch(e){console.warn(e.message)}
+  try{
+    if(!io){if(!v)throw 0;await scarica(v)}
+    else if(v&&piu(v.versione,io.versione)&&await new Promise(s=>{$('at').textContent='C\u2019è la versione '+v.versione;$('an').replaceChildren(...(v.novita||[]).slice(0,4).map(x=>{const l=document.createElement('li');l.textContent=x;return l}));$('si').onclick=()=>s(true);$('no').onclick=()=>s(false);vedi('agg')}))
+      try{await scarica(v)}catch{testo=null;await new Promise(s=>{$('et').textContent='L\u2019aggiornamento non è riuscito. Puoi giocare con la versione che hai.';$('ri').textContent='Gioca';$('ri').onclick=s;vedi('err')})}
+    await gioca()}
+  catch(e){console.warn(e&&e.message);$('et').textContent='Non riesco a scaricare il gioco. Controlla la connessione: la prima volta serve internet.';$('ri').textContent='Riprova';$('ri').onclick=avvia;vedi('err')}};
+const PONTE=`{const c=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){
+  if(!this.download||!this.href.startsWith('blob:'))return c.call(this);
+  const n=this.download;fetch(this.href).then(r=>r.blob()).then(b=>parent.foto(n,b))}}`;
+navigator.serviceWorker?.register('sw.js').catch(e=>console.warn(e.message));
+if(app)avvia();else{vedi(tocco&&!/Android/.test(navigator.userAgent)?'ins':'pc');$('br').onclick=$('br2').onclick=avvia}
+</script>
+</body>
+</html>
