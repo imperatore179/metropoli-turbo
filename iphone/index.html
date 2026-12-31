@@ -44,7 +44,7 @@ progress{width:100%;height:8px;-webkit-appearance:none;appearance:none;border:0;
       <li><span>Scorri e tocca <b>Aggiungi alla schermata Home</b>. Se c'è l'interruttore <b>Apri come app web</b>, lascialo acceso.</span></li>
       <li><span>Tocca <b>Aggiungi</b>, poi apri il gioco dalla nuova icona.</span></li>
     </ol>
-    <p>I progressi fatti qui nel browser non passano nell'app, quindi conviene aggiungerla prima di cominciare.</p>
+    <p>I progressi fatti qui nel browser passano nell'app solo se crei un account nel gioco.</p>
     <button class="due" id="br">Gioca nel browser</button>
   </section>
   <section id="pc" hidden style="display:grid;gap:18px">
@@ -80,7 +80,9 @@ const scarica=async v=>{vedi('car');$('ct').textContent='Scarico la versione '+v
 window.foto=(n,b)=>{const f=new File([b],n,{type:b.type||'image/png'}),d=$('foto'),i=d.querySelector('img'),u=URL.createObjectURL(b),p=!!navigator.canShare?.({files:[f]});i.src=u;$('fs').hidden=!p;$('fp').textContent=p?'Per tenerla, tocca Condividi o salva e poi Salva immagine.':'Per tenerla, tieni premuta la foto e scegli Salva.';d.hidden=false;
   $('fs').onclick=()=>navigator.share({files:[f]}).catch(()=>{});$('fx').onclick=()=>{d.hidden=true;URL.revokeObjectURL(u)}};
 let f=null;
-const adatta=()=>{if(!f)return;const c=getComputedStyle($('s')),n=k=>parseFloat(c[k])||0,t=n('paddingTop'),b=n('paddingBottom'),l=n('paddingLeft'),r=n('paddingRight'),W=innerWidth,H=app?Math.max(innerHeight,$('v').offsetHeight):innerHeight,s=f.style;
+/* mentre si scrive un nome o una password la tastiera non deve far girare o rimpicciolire il gioco */
+const scrive=()=>{try{return f.contentDocument.activeElement?.matches('input:not([type=checkbox]):not([type=range]),textarea')}catch{return false}};
+const adatta=()=>{if(!f||scrive())return;const c=getComputedStyle($('s')),n=k=>parseFloat(c[k])||0,t=n('paddingTop'),b=n('paddingBottom'),l=n('paddingLeft'),r=n('paddingRight'),W=innerWidth,H=app?Math.max(innerHeight,$('v').offsetHeight):innerHeight,s=f.style;
   /* telefono in verticale, anche con la rotazione bloccata: il gioco si gira da solo. Sotto gli 844 punti resta largo 844 e si rimpicciolisce. */
   const v=tocco&&H>W,w=v?H-t-b:W-l-r,h=v?W:H,z=tocco?Math.min(1,w/844):1;
   s.width=w/z+'px';s.height=h/z+'px';s.transform=(v?`translate(${W}px,${t}px) rotate(90deg)`:`translate(${l}px,0)`)+` scale(${z})`;scrollTo(0,0)};
@@ -89,7 +91,7 @@ const gioca=async()=>{let src='gioco.html';
   if(!testo)try{await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise((s,n)=>{navigator.serviceWorker.addEventListener('controllerchange',s,{once:true});setTimeout(n,5000)})}
     catch{testo=await(await(await cassa()).match('gioco.html')).text()}
   if(testo)src=URL.createObjectURL(new Blob([testo],{type:'text/html'}));
-  $('m').hidden=true;document.body.className='gioca';f=document.createElement('iframe');f.allow='microphone; autoplay; fullscreen; gamepad; screen-wake-lock; clipboard-write; web-share';f.title='Metropoli Turbo';f.src=src;document.body.prepend(f);f.onload=()=>f.contentWindow.focus();
+  $('m').hidden=true;document.body.className='gioca';f=document.createElement('iframe');f.allow='microphone; autoplay; fullscreen; gamepad; screen-wake-lock; clipboard-write; web-share';f.title='Metropoli Turbo';f.src=src;document.body.prepend(f);f.onload=()=>{f.contentWindow.focus();f.contentWindow.addEventListener('focusout',()=>setTimeout(adatta,350))};
   adatta();addEventListener('resize',adatta);addEventListener('orientationchange',()=>{setTimeout(adatta,100);setTimeout(adatta,500)});addEventListener('pageshow',adatta);
   for(const n of['gesturestart','dblclick'])document.addEventListener(n,e=>e.preventDefault(),{passive:false});
   sveglio();document.addEventListener('visibilitychange',()=>{sveglio();setTimeout(adatta,300)})};
