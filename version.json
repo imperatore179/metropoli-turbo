@@ -1,13 +1,14 @@
 {
- "versione": "1.3.3",
- "file": "gioco/MetropoliTurbo-1.3.3.html",
- "sha256": "86b9e1d5f13882cd2a8987378aee4255bb17f7f7321850dd172621acbcb2ba48",
- "byte": 857160,
+ "versione": "1.3.4",
+ "file": "gioco/MetropoliTurbo-1.3.4.html",
+ "sha256": "253e9b81df901dda1fa84378ee413ce70fd72e41806e6038d8e85aec57f319f8",
+ "byte": 863022,
  "programma_minimo": "1.1.0",
  "telefono": true,
  "app_minima": "1.0.0",
  "novita": [
-  "Pannello per gestire i codici, solo per l'amministratore",
-  "Restano tutte le gare online con stanze private e pubbliche"
+  "Le auto si sbloccano piano piano: salendo di livello o con le monete",
+  "Dieci auto nuove nello shop, da Mini Cooper S a Rimac Nevera",
+  "Chi giocava già tiene tutte le sue auto"
  ]
 }
